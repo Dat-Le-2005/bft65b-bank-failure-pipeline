@@ -1,0 +1,8 @@
+scale_factor,scenario,rows,est_parquet_size_gb,laptop_usable_ram_gb,est_pandas_peak_ram_gb,est_polars_peak_ram_gb,est_pandas_runtime_s,est_polars_runtime_s,pandas_fits_ram,polars_in_memory_fits_ram,recommended_engine,spark_cluster_needed
+1x,Current FDIC Call Report Panel (1984Q1–2025Q2),1660656,0.14,5.2,1.13,1.01,7.92,1.43,true,true,"Polars (single laptop, in-memory)",No (JVM/shuffle overhead exceeds runtime)
+5x,5x: Multi-country quarterly bank panels (US + EU + APAC),8303280,0.698,5.2,5.67,5.06,41.81,7.57,false,true,Polars (single laptop; pandas OOMs),No (Polars fits in RAM cleanly)
+10x,10x: Monthly regulatory filings + granular schedule items (~16M rows),16606560,1.397,5.2,11.34,10.12,85.53,15.49,false,false,Polars Streaming / Partitioned Out-of-Core (or 1-node Spark),Borderline (beneficial if multi-user/SLA)
+25x,25x: Daily branch-level / balance-sheet snapshots (~40M rows),41516400,3.492,5.2,28.34,25.29,220.14,39.85,false,false,Polars Streaming / Partitioned Out-of-Core (or 1-node Spark),Borderline (beneficial if multi-user/SLA)
+100x,100x: Loan-level mortgage/credit portfolio panel (~165M rows),166065600,13.969,5.2,113.38,101.16,918.7,166.32,false,false,Distributed Apache Spark Cluster (multi-node),Yes (exceeds single-node RAM & local I/O)
+500x,500x: Multi-year US retail loan-month tape (~825M rows),830328000,69.847,5.2,566.88,505.79,4814.91,871.69,false,false,Distributed Apache Spark Cluster (multi-node),Yes (exceeds single-node RAM & local I/O)
+1000x,"1,000x: Tick/transaction-level banking telemetry (~1.65B rows)",1660656000,139.693,5.2,1133.77,1011.58,9820.55,1777.91,false,false,Distributed Apache Spark Cluster (multi-node),Yes (exceeds single-node RAM & local I/O)

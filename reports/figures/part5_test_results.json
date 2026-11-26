@@ -1,0 +1,371 @@
+{
+  "generated_at_utc": "2026-11-25T18:24:08+00:00",
+  "seed": 42,
+  "locked_split": {
+    "dev_period": "1984Q1\u20132011Q4",
+    "gap_4q": "2012Q1\u20132012Q4",
+    "test_period": "2013Q1\u20132025Q2",
+    "dev_rows": 1354383,
+    "test_rows": 277172,
+    "test_positive_rows": 254,
+    "test_base_rate_pct": 0.0916,
+    "test_unique_failed_banks": 78
+  },
+  "cv_model_summaries": {
+    "LogisticRegression_Baseline": {
+      "mean_cv_pr_auc": 0.1861,
+      "std_cv_pr_auc": 0.24028,
+      "mean_cv_roc_auc": 0.91015,
+      "mean_cv_recall_at_top_1pct": 0.58438,
+      "mean_cv_recall_at_top_5pct": 0.78826,
+      "mean_cv_brier_score": 0.009605,
+      "pooled_oof_pr_auc": 0.3689,
+      "pooled_oof_roc_auc": 0.97164,
+      "pooled_oof_recall_at_top_1pct": 0.78327,
+      "pooled_oof_recall_at_top_5pct": 0.92375,
+      "pooled_oof_brier_score": 0.009214,
+      "total_cv_fit_time_s": 203.0
+    },
+    "LightGBM_Regularized": {
+      "mean_cv_pr_auc": 0.28602,
+      "std_cv_pr_auc": 0.24287,
+      "mean_cv_roc_auc": 0.94291,
+      "mean_cv_recall_at_top_1pct": 0.63465,
+      "mean_cv_recall_at_top_5pct": 0.81794,
+      "mean_cv_brier_score": 0.00212,
+      "pooled_oof_pr_auc": 0.54134,
+      "pooled_oof_roc_auc": 0.97896,
+      "pooled_oof_recall_at_top_1pct": 0.81146,
+      "pooled_oof_recall_at_top_5pct": 0.9256,
+      "pooled_oof_brier_score": 0.001878,
+      "total_cv_fit_time_s": 312.58
+    },
+    "LightGBM_Shallow": {
+      "mean_cv_pr_auc": 0.28368,
+      "std_cv_pr_auc": 0.24713,
+      "mean_cv_roc_auc": 0.94536,
+      "mean_cv_recall_at_top_1pct": 0.62713,
+      "mean_cv_recall_at_top_5pct": 0.83133,
+      "mean_cv_brier_score": 0.002032,
+      "pooled_oof_pr_auc": 0.55849,
+      "pooled_oof_roc_auc": 0.98038,
+      "pooled_oof_recall_at_top_1pct": 0.82209,
+      "pooled_oof_recall_at_top_5pct": 0.92745,
+      "pooled_oof_brier_score": 0.001808,
+      "total_cv_fit_time_s": 252.82
+    },
+    "HistGradientBoosting": {
+      "mean_cv_pr_auc": 0.27058,
+      "std_cv_pr_auc": 0.23377,
+      "mean_cv_roc_auc": 0.94706,
+      "mean_cv_recall_at_top_1pct": 0.63094,
+      "mean_cv_recall_at_top_5pct": 0.81142,
+      "mean_cv_brier_score": 0.002302,
+      "pooled_oof_pr_auc": 0.49029,
+      "pooled_oof_roc_auc": 0.97385,
+      "pooled_oof_recall_at_top_1pct": 0.78697,
+      "pooled_oof_recall_at_top_5pct": 0.91636,
+      "pooled_oof_brier_score": 0.002035,
+      "total_cv_fit_time_s": 497.45
+    }
+  },
+  "locked_winner_model": "LightGBM_Shallow",
+  "full_dev_fit_time_s": {
+    "LightGBM_Shallow": 67.2,
+    "LogisticRegression_Baseline": 49.18
+  },
+  "cost_threshold_calibration": {
+    "dev_fdic_cost_estimates": {
+      "dev_unique_failed_banks": 3134,
+      "dev_median_cost_musd": 12.488,
+      "dev_mean_cost_musd": 79.6671,
+      "dev_median_qbfasset_musd": 70.796,
+      "dev_median_cost_to_qbfasset_pct": 21.03,
+      "dev_mean_cost_to_qbfasset_pct": 27.08
+    },
+    "locked_baseline_policy": {
+      "avoidable_loss_share": 0.25,
+      "c_fn_musd": 3.122,
+      "c_fp_musd": 0.15,
+      "cost_ratio_fn_to_fp": 20.81,
+      "tau_bayes_theoretical": 0.04584,
+      "tau_star_locked": 0.019
+    },
+    "sensitivity_table": [
+      {
+        "scenario": "Low Ratio (5:1)",
+        "c_fn_musd": 0.75,
+        "c_fp_musd": 0.15,
+        "cost_ratio_fn_to_fp": 5.0,
+        "tau_bayes_theoretical": 0.16667,
+        "tau_empirical_oof": 0.0875,
+        "oof_recall": 0.64741,
+        "oof_precision": 0.4531,
+        "oof_fpr": 0.00224,
+        "oof_alert_rate_pct": 0.408,
+        "oof_bank_level_recall": 0.8765,
+        "oof_exp_cost_kusd_per_obs": 1.0898,
+        "naive_050_exp_cost_kusd_per_obs": 1.5348,
+        "cost_reduction_vs_050_pct": 28.99
+      },
+      {
+        "scenario": "Conservative (10:1)",
+        "c_fn_musd": 1.5,
+        "c_fp_musd": 0.15,
+        "cost_ratio_fn_to_fp": 10.0,
+        "tau_bayes_theoretical": 0.09091,
+        "tau_empirical_oof": 0.035,
+        "oof_recall": 0.75416,
+        "oof_precision": 0.3287,
+        "oof_fpr": 0.00441,
+        "oof_alert_rate_pct": 0.655,
+        "oof_bank_level_recall": 0.9177,
+        "oof_exp_cost_kusd_per_obs": 1.7127,
+        "naive_050_exp_cost_kusd_per_obs": 3.043,
+        "cost_reduction_vs_050_pct": 43.72
+      },
+      {
+        "scenario": "FDIC Baseline (25% Median Cost / $150k = 20.8:1)",
+        "c_fn_musd": 3.122,
+        "c_fp_musd": 0.15,
+        "cost_ratio_fn_to_fp": 20.81,
+        "tau_bayes_theoretical": 0.04584,
+        "tau_empirical_oof": 0.019,
+        "oof_recall": 0.811,
+        "oof_precision": 0.25194,
+        "oof_fpr": 0.0069,
+        "oof_alert_rate_pct": 0.919,
+        "oof_bank_level_recall": 0.9297,
+        "oof_exp_cost_kusd_per_obs": 2.7163,
+        "naive_050_exp_cost_kusd_per_obs": 6.3048,
+        "cost_reduction_vs_050_pct": 56.92
+      },
+      {
+        "scenario": "High Avoidance (50:1)",
+        "c_fn_musd": 7.5,
+        "c_fp_musd": 0.15,
+        "cost_ratio_fn_to_fp": 50.0,
+        "tau_bayes_theoretical": 0.01961,
+        "tau_empirical_oof": 0.008,
+        "oof_recall": 0.8586,
+        "oof_precision": 0.16807,
+        "oof_fpr": 0.01217,
+        "oof_alert_rate_pct": 1.459,
+        "oof_bank_level_recall": 0.94,
+        "oof_exp_cost_kusd_per_obs": 4.8487,
+        "naive_050_exp_cost_kusd_per_obs": 15.1088,
+        "cost_reduction_vs_050_pct": 67.91
+      },
+      {
+        "scenario": "Full Median FDIC Cost / $150k (83.2:1)",
+        "c_fn_musd": 12.488,
+        "c_fp_musd": 0.15,
+        "cost_ratio_fn_to_fp": 83.25,
+        "tau_bayes_theoretical": 0.01187,
+        "tau_empirical_oof": 0.005,
+        "oof_recall": 0.87893,
+        "oof_precision": 0.13347,
+        "oof_fpr": 0.01634,
+        "oof_alert_rate_pct": 1.88,
+        "oof_bank_level_recall": 0.9468,
+        "oof_exp_cost_kusd_per_obs": 6.7614,
+        "naive_050_exp_cost_kusd_per_obs": 25.1396,
+        "cost_reduction_vs_050_pct": 73.1
+      },
+      {
+        "scenario": "Systemic Stress (100:1)",
+        "c_fn_musd": 15.0,
+        "c_fp_musd": 0.15,
+        "cost_ratio_fn_to_fp": 100.0,
+        "tau_bayes_theoretical": 0.0099,
+        "tau_empirical_oof": 0.005,
+        "oof_recall": 0.87893,
+        "oof_precision": 0.13347,
+        "oof_fpr": 0.01634,
+        "oof_alert_rate_pct": 1.88,
+        "oof_bank_level_recall": 0.9468,
+        "oof_exp_cost_kusd_per_obs": 7.6298,
+        "naive_050_exp_cost_kusd_per_obs": 30.1912,
+        "cost_reduction_vs_050_pct": 74.73
+      }
+    ]
+  },
+  "single_shot_test_evaluation": {
+    "evaluated_exactly_once": true,
+    "winner_metrics": {
+      "pr_auc": 0.36244,
+      "roc_auc": 0.96333,
+      "recall_at_top_1pct": 0.83858,
+      "recall_at_top_5pct": 0.85039,
+      "brier_score": 0.000732
+    },
+    "baseline_logistic_metrics": {
+      "pr_auc": 0.29857,
+      "roc_auc": 0.95874,
+      "recall_at_top_1pct": 0.80709,
+      "recall_at_top_5pct": 0.87795,
+      "brier_score": 0.007387
+    },
+    "winner_at_locked_tau_star": {
+      "threshold": 0.019,
+      "tp": 204,
+      "fp": 1238,
+      "fn": 50,
+      "tn": 275680,
+      "precision": 0.14147,
+      "recall": 0.80315,
+      "fpr": 0.00447,
+      "alert_rate_pct": 0.52,
+      "unique_failed_banks_total": 78,
+      "unique_failed_banks_caught": 69,
+      "bank_level_recall": 0.8846,
+      "total_expected_cost_musd": 341.8,
+      "expected_cost_per_bank_qtr_kusd": 1.2332
+    },
+    "winner_at_naive_050": {
+      "threshold": 0.5,
+      "tp": 73,
+      "fp": 86,
+      "fn": 181,
+      "tn": 276832,
+      "precision": 0.45912,
+      "recall": 0.2874,
+      "fpr": 0.00031,
+      "alert_rate_pct": 0.057,
+      "unique_failed_banks_total": 78,
+      "unique_failed_banks_caught": 40,
+      "bank_level_recall": 0.5128,
+      "total_expected_cost_musd": 577.98,
+      "expected_cost_per_bank_qtr_kusd": 2.0853
+    },
+    "test_cost_reduction_vs_naive_050_pct": 40.86
+  },
+  "top20_feature_importance_dev": [
+    {
+      "rank": 1,
+      "feature": "texas_ratio",
+      "importance_share_pct": 39.076
+    },
+    {
+      "rank": 2,
+      "feature": "ROE",
+      "importance_share_pct": 15.595
+    },
+    {
+      "rank": 3,
+      "feature": "equity_growth_4q",
+      "importance_share_pct": 15.372
+    },
+    {
+      "rank": 4,
+      "feature": "equity_to_assets",
+      "importance_share_pct": 3.376
+    },
+    {
+      "rank": 5,
+      "feature": "equity_to_assets_delta_4q",
+      "importance_share_pct": 2.843
+    },
+    {
+      "rank": 6,
+      "feature": "ROA",
+      "importance_share_pct": 2.31
+    },
+    {
+      "rank": 7,
+      "feature": "rbc1aaj_clean",
+      "importance_share_pct": 2.026
+    },
+    {
+      "rank": 8,
+      "feature": "rbcrwaj_clean",
+      "importance_share_pct": 2.007
+    },
+    {
+      "rank": 9,
+      "feature": "quarters_in_panel",
+      "importance_share_pct": 1.949
+    },
+    {
+      "rank": 10,
+      "feature": "provision_to_assets",
+      "importance_share_pct": 1.507
+    },
+    {
+      "rank": 11,
+      "feature": "roa_roll4q_mean",
+      "importance_share_pct": 1.207
+    },
+    {
+      "rank": 12,
+      "feature": "npl_to_assets",
+      "importance_share_pct": 0.897
+    },
+    {
+      "rank": 13,
+      "feature": "bank_age_years",
+      "importance_share_pct": 0.88
+    },
+    {
+      "rank": 14,
+      "feature": "brokered_dep_ratio",
+      "importance_share_pct": 0.81
+    },
+    {
+      "rank": 15,
+      "feature": "re_loans_share",
+      "importance_share_pct": 0.771
+    },
+    {
+      "rank": 16,
+      "feature": "NIMY",
+      "importance_share_pct": 0.745
+    },
+    {
+      "rank": 17,
+      "feature": "roa_roll4q_std",
+      "importance_share_pct": 0.68
+    },
+    {
+      "rank": 18,
+      "feature": "liquid_assets_ratio",
+      "importance_share_pct": 0.568
+    },
+    {
+      "rank": 19,
+      "feature": "equity_to_assets_roll4q_std",
+      "importance_share_pct": 0.567
+    },
+    {
+      "rank": 20,
+      "feature": "log_assets",
+      "importance_share_pct": 0.543
+    }
+  ],
+  "notable_2023_regional_banks_diagnostic": [
+    {
+      "cert": 24735,
+      "name": "Silicon Valley Bank",
+      "last_pre_fail_repdte": "2022-12-31",
+      "last_pre_fail_prob": 0.00042,
+      "max_4q_pre_fail_prob": 0.00081,
+      "flagged_at_locked_tau": false
+    },
+    {
+      "cert": 57053,
+      "name": "Signature Bank",
+      "last_pre_fail_repdte": "2022-12-31",
+      "last_pre_fail_prob": 0.00057,
+      "max_4q_pre_fail_prob": 0.00076,
+      "flagged_at_locked_tau": false
+    },
+    {
+      "cert": 59017,
+      "name": "First Republic Bank",
+      "last_pre_fail_repdte": "2023-03-31",
+      "last_pre_fail_prob": 0.00032,
+      "max_4q_pre_fail_prob": 0.00032,
+      "flagged_at_locked_tau": false
+    }
+  ]
+}

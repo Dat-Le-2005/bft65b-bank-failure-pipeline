@@ -1,0 +1,34 @@
+column,overall_missing_pct,1984-1993,1994-2003,2004-2013,2014-2026,max_decade_swing_pp,first_populated_repdte_ge5pct,schema_change_note
+P3ASSET,57.766,100.0,73.458,0.0,0.0,100.0,20010331,Assets past due 30-89 days; not uniformly reported in early 1984-1989 Call Reports.
+NTLNLS,4.75,11.808,0.274,0.212,0.318,11.596,19840331,""
+P9ASSET,4.62,11.893,0.0,0.0,0.0,11.893,19840331,Assets past due 90+ days; schedule coverage improved after 1980s.
+NAASSET,4.62,11.893,0.0,0.0,0.0,11.893,19840331,Nonaccrual assets; reporting standardization increased after late-1980s S&L reforms.
+ELNATR,2.566,6.186,0.274,0.212,0.318,5.974,19840331,""
+ROE,1.114,2.406,0.295,0.226,0.374,2.18,19840331,""
+BRO,0.996,2.144,0.274,0.212,0.318,1.932,19840331,Brokered deposits; sparse in early decades before expanded liquidity reporting.
+EINTEXP,0.382,0.565,0.274,0.212,0.318,0.353,19840331,""
+NETINC,0.278,0.298,0.274,0.212,0.318,0.106,19840331,""
+INTINC,0.278,0.298,0.274,0.212,0.318,0.106,19840331,""
+NONII,0.278,0.298,0.274,0.212,0.318,0.106,19840331,""
+NONIX,0.278,0.298,0.274,0.212,0.318,0.106,19840331,""
+EQ,0.246,0.215,0.274,0.212,0.318,0.106,19840331,""
+LNATRES,0.246,0.215,0.274,0.212,0.318,0.106,19840331,""
+ORE,0.246,0.215,0.274,0.212,0.318,0.106,19840331,""
+LNCON,0.234,0.183,0.274,0.212,0.318,0.135,19840331,""
+NCLNLS,0.148,0.382,0.0,0.0,0.0,0.382,19840331,Noncurrent loans & leases; reporting granularity expanded over 1984-1993.
+CERT,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+REPDTE,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+STNAME,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+ASSET,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+DEP,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+DEPDOM,0.0,0.0,0.0,0.0,0.0,0.0,19840331,Domestic deposits; structural alignment with DEP for domestic-only banks.
+CHBAL,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+SC,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+LNLSGR,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+LNLSNET,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+LNRE,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+LNCI,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+ROA,0.0,0.0,0.0,0.0,0.0,0.0,19840331,""
+NIMY,0.0,0.0,0.0,0.0,0.0,0.0,19840331,Net Interest Margin (annualized %); reporting coverage shifts across early vs modern Call Report schedules.
+RBC1AAJ,0.0,0.0,0.0,0.0,0.0,0.0,19840331,Basel I Tier 1 leverage ratio introduced in Call Reports ~1990s; largely absent in 1984-1993.
+RBCRWAJ,0.0,0.0,0.0,0.0,0.0,0.0,19840331,Basel I/III total risk-based capital ratio introduced ~1990s; absent in early 1980s and affected by CBLR opt-in from 2020.

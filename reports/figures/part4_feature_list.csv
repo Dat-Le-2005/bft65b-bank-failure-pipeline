@@ -1,0 +1,64 @@
+feature,category,definition,is_binary_flag,dev_missing_pct,point_in_time_causal,uses_future_info
+equity_to_assets,Capital (C),EQ / ASSET (ASSET > 0),false,0.233,true,false
+rbc1aaj_clean,Capital (C),RBC1AAJ with disguised 0.0 sentinel recoded to NULL,false,5.706,true,false
+rbcrwaj_clean,Capital (C),RBCRWAJ with disguised 0.0 sentinel recoded to NULL,false,31.037,true,false
+rbc1aaj_is_zero_sentinel,Schema Flag,1 if raw RBC1AAJ == 0.0 (pre-Basel/unreported sentinel),true,0.0,true,false
+rbcrwaj_is_zero_sentinel,Schema Flag,1 if raw RBCRWAJ == 0.0 (pre-1990 Basel I / post-2020 CBLR),true,0.0,true,false
+npl_to_loans,Asset Quality (A),NCLNLS / LNLSGR (LNLSGR > 0),false,1.184,true,false
+npl_to_assets,Asset Quality (A),NCLNLS / ASSET (ASSET > 0),false,0.184,true,false
+nonaccrual_to_assets,Asset Quality (A),NAASSET / ASSET (ASSET > 0),false,5.65,true,false
+pastdue90_to_assets,Asset Quality (A),P9ASSET / ASSET (ASSET > 0),false,5.65,true,false
+pastdue30_to_assets,Asset Quality (A),P3ASSET / ASSET (ASSET > 0),false,71.509,true,false
+p3asset_is_missing,Schema Flag,1 if raw P3ASSET is NULL (unreported prior to 2001Q1),true,0.0,true,false
+ore_to_assets,Asset Quality (A),ORE / ASSET (foreclosed real estate share),false,0.233,true,false
+loan_loss_reserve_ratio,Asset Quality (A),LNATRES / LNLSGR (LNLSGR > 0),false,1.231,true,false
+reserve_coverage_npl,Asset Quality (A),LNATRES / NCLNLS (NCLNLS > 0),false,8.551,true,false
+net_chargeoffs_to_loans,Asset Quality (A),NTLNLS / LNLSGR (LNLSGR > 0),false,6.732,true,false
+texas_ratio,Asset Quality (A),(NCLNLS + ORE) / (EQ + LNATRES) when denom > 0,false,1.235,true,false
+re_loans_share,Asset Quality (A),LNRE / LNLSGR (real estate loan concentration),false,1.0,true,false
+ci_loans_share,Asset Quality (A),LNCI / LNLSGR (commercial & industrial loan share),false,1.0,true,false
+ROA,Earnings (E),FDIC annualized Return on Assets (%),false,0.0,true,false
+ROE,Earnings (E),FDIC annualized Return on Equity (%),false,1.209,true,false
+NIMY,Earnings (E),FDIC annualized Net Interest Margin (%),false,0.0,true,false
+net_interest_margin_calc,Earnings (E),(INTINC - EINTEXP) / ASSET,false,0.402,true,false
+efficiency_ratio,Management (M),NONIX / (INTINC - EINTEXP + NONII) when denom > 0,false,0.705,true,false
+provision_to_assets,Earnings (E),ELNATR / ASSET (loan loss provision burden),false,3.099,true,false
+noninterest_inc_share,Earnings (E),NONII / (INTINC - EINTEXP + NONII) when denom > 0,false,0.705,true,false
+cost_of_funds,Earnings (E),EINTEXP / DEP (DEP > 0),false,1.053,true,false
+loans_to_deposits,Liquidity (L),LNLSNET / DEP (DEP > 0),false,0.655,true,false
+loans_to_assets,Liquidity (L),LNLSNET / ASSET (ASSET > 0),false,0.0,true,false
+liquid_assets_ratio,Liquidity (L),(CHBAL + SC) / ASSET (cash + securities share),false,0.0,true,false
+brokered_dep_ratio,Liquidity (L),BRO / DEP (wholesale/brokered funding reliance),false,1.814,true,false
+deposits_to_assets,Liquidity (L),DEP / ASSET (core deposit funding share),false,0.0,true,false
+log_assets,Size & Structure,ln(ASSET) (ASSET > 0),false,0.0,true,false
+bank_age_years,Size & Structure,(repdte_date - est_date) / 365.25 when >= 0,false,0.555,true,false
+quarters_in_panel,Size & Structure,Cumulative Call Reports filed by CERT up to t,false,0.0,true,false
+is_national_charter,Size & Structure,1 if BKCLASS == 'N' (National Bank),true,0.0,true,false
+is_savings_thrift,Size & Structure,"1 if BKCLASS in {'SB', 'SI'} (Savings/Thrift)",true,0.0,true,false
+quarter_num,Seasonality,Fiscal quarter (1..4) capturing YTD flow accumulation,false,0.0,true,false
+equity_to_assets_lag1,Temporal Lag,1Q lag of equity_to_assets within CERT,false,1.999,true,false
+equity_to_assets_lag4,Temporal Lag,4Q lag of equity_to_assets within CERT,false,7.19,true,false
+roa_lag1,Temporal Lag,1Q lag of ROA within CERT,false,1.769,true,false
+roa_lag4,Temporal Lag,4Q lag of ROA within CERT,false,6.97,true,false
+npl_to_loans_lag1,Temporal Lag,1Q lag of npl_to_loans within CERT,false,2.919,true,false
+npl_to_loans_lag4,Temporal Lag,4Q lag of npl_to_loans within CERT,false,8.032,true,false
+liquid_assets_ratio_lag4,Temporal Lag,4Q lag of liquid_assets_ratio within CERT,false,6.97,true,false
+ore_to_assets_lag4,Temporal Lag,4Q lag of ore_to_assets within CERT,false,7.19,true,false
+texas_ratio_lag4,Temporal Lag,4Q lag of texas_ratio within CERT,false,7.84,true,false
+equity_to_assets_delta_1q,Temporal Change,1Q change: equity_to_assets_t - lag1,false,1.999,true,false
+equity_to_assets_delta_4q,Temporal Change,4Q change: equity_to_assets_t - lag4,false,7.19,true,false
+roa_delta_4q,Temporal Change,4Q change: ROA_t - ROA_lag4,false,6.97,true,false
+npl_to_loans_delta_4q,Temporal Change,4Q change: npl_to_loans_t - lag4,false,8.078,true,false
+ore_to_assets_delta_4q,Temporal Change,4Q change: ore_to_assets_t - lag4,false,7.19,true,false
+liquid_assets_ratio_delta_4q,Temporal Change,4Q change: liquid_assets_ratio_t - lag4,false,6.97,true,false
+brokered_dep_ratio_delta_4q,Temporal Change,4Q change: brokered_dep_ratio_t - lag4,false,8.686,true,false
+asset_growth_4q,Temporal Growth,4Q YoY growth: (ASSET_t - ASSET_lag4) / ASSET_lag4,false,6.97,true,false
+loan_growth_4q,Temporal Growth,4Q YoY growth: (LNLSGR_t - LNLSGR_lag4) / LNLSGR_lag4,false,7.851,true,false
+deposit_growth_4q,Temporal Growth,4Q YoY growth: (DEP_t - DEP_lag4) / DEP_lag4,false,7.538,true,false
+equity_growth_4q,Temporal Growth,4Q YoY growth: (EQ_t - EQ_lag4) / EQ_lag4 (EQ_lag4 > 0),false,7.763,true,false
+roa_roll4q_mean,Rolling 4Q,4Q trailing mean of ROA (min_samples=2) within CERT,false,1.769,true,false
+roa_roll4q_std,Rolling 4Q,"4Q trailing std of ROA (min_samples=2, ddof=1) within CERT",false,1.769,true,false
+equity_to_assets_roll4q_mean,Rolling 4Q,4Q trailing mean of equity_to_assets (min_samples=2),false,1.999,true,false
+equity_to_assets_roll4q_std,Rolling 4Q,"4Q trailing std of equity_to_assets (min_samples=2, ddof=1)",false,1.999,true,false
+npl_to_loans_roll4q_mean,Rolling 4Q,4Q trailing mean of npl_to_loans (min_samples=2),false,2.905,true,false
+liquid_assets_ratio_roll4q_mean,Rolling 4Q,4Q trailing mean of liquid_assets_ratio (min_samples=2),false,1.769,true,false

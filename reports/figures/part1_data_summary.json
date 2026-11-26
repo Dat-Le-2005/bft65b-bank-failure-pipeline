@@ -1,0 +1,225 @@
+{
+  "generated_at_utc": "2026-11-25T17:42:56+00:00",
+  "seed": 42,
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "cpu_count_logical": 8,
+    "ram_total_gb": 7.43
+  },
+  "financials": {
+    "num_parquet_files": 170,
+    "manifest_quarters": 170,
+    "distinct_quarters": 170,
+    "incomplete_quarters": [],
+    "total_rows": 1682739,
+    "manifest_total_rows": 1682739,
+    "manifest_api_total": 1682739,
+    "rows_match_manifest": true,
+    "files_match_manifest": true,
+    "distinct_certs": 24064,
+    "min_repdte": "19840331",
+    "max_repdte": "20260630",
+    "min_quarter": "1984Q1",
+    "max_quarter": "2026Q2",
+    "duplicate_cert_repdte": 0,
+    "null_cert_rows": 0,
+    "null_repdte_rows": 0,
+    "num_columns": 33,
+    "columns": [
+      "CERT",
+      "REPDTE",
+      "STNAME",
+      "ASSET",
+      "DEP",
+      "DEPDOM",
+      "EQ",
+      "BRO",
+      "CHBAL",
+      "SC",
+      "LNLSGR",
+      "LNLSNET",
+      "LNRE",
+      "LNCI",
+      "LNCON",
+      "LNATRES",
+      "NCLNLS",
+      "P3ASSET",
+      "P9ASSET",
+      "NAASSET",
+      "NTLNLS",
+      "ORE",
+      "NETINC",
+      "INTINC",
+      "EINTEXP",
+      "NONII",
+      "NONIX",
+      "ELNATR",
+      "ROA",
+      "ROE",
+      "NIMY",
+      "RBC1AAJ",
+      "RBCRWAJ"
+    ],
+    "disk_size_mb": 236.76
+  },
+  "failures": {
+    "total_rows": 4117,
+    "distinct_non_null_certs": 3585,
+    "null_cert_rows": 488,
+    "min_faildate": "1934-04-19",
+    "max_faildate": "2026-07-17",
+    "restype_counts_all": {
+      "ASSISTANCE": 593,
+      "FAILURE": 3524
+    },
+    "rows_since_1984": 3275,
+    "distinct_certs_since_1984": 3240,
+    "restype_counts_since_1984": {
+      "ASSISTANCE": 412,
+      "FAILURE": 2863
+    },
+    "disk_size_mb": 0.197
+  },
+  "institutions": {
+    "total_rows": 27838,
+    "distinct_certs": 27838,
+    "duplicate_certs": 0,
+    "active_count": 4204,
+    "inactive_count": 23634,
+    "num_columns": 9,
+    "columns": [
+      "ACTIVE",
+      "BKCLASS",
+      "CHANGEC1",
+      "STNAME",
+      "ENDEFYMD",
+      "CERT",
+      "ESTYMD",
+      "INSDATE",
+      "NAME"
+    ],
+    "disk_size_mb": 0.817
+  },
+  "total_raw_disk_size_mb": 237.787,
+  "completeness_passed": true,
+  "storage_benchmark": {
+    "repeats_per_query": 3,
+    "selective_query_spec": {
+      "columns": [
+        "CERT",
+        "REPDTE",
+        "ASSET",
+        "EQ",
+        "ROA"
+      ],
+      "filter": "YEAR >= 2008 (REPDTE >= '20080101')",
+      "matched_rows": 452976
+    },
+    "full_scan_rows": 1682739,
+    "row_count_parity_verified": true,
+    "csv_baseline_mb": 422.518,
+    "layouts": [
+      {
+        "layout_key": "csv_uncompressed",
+        "layout": "Raw CSV (Uncompressed)",
+        "file_count": 1,
+        "disk_size_mb": 422.518,
+        "compression_ratio_vs_csv": 1.0,
+        "write_time_s": 1.55,
+        "full_scan_time_s": 2.1271,
+        "full_scan_min_s": 1.6019,
+        "full_scan_peak_rss_mb": 1105.96,
+        "full_scan_rss_delta_mb": 553.93,
+        "full_scan_rows": 1682739,
+        "selective_query_time_s": 0.5058,
+        "selective_min_s": 0.4674,
+        "selective_peak_rss_mb": 715.75,
+        "selective_rss_delta_mb": 457.26,
+        "selective_rows": 452976,
+        "selective_speedup_vs_csv": 1.0,
+        "full_speedup_vs_csv": 1.0
+      },
+      {
+        "layout_key": "parquet_quarter_snappy",
+        "layout": "Parquet per-Quarter (Snappy)",
+        "file_count": 170,
+        "disk_size_mb": 236.76,
+        "compression_ratio_vs_csv": 1.785,
+        "write_time_s": null,
+        "full_scan_time_s": 0.4888,
+        "full_scan_min_s": 0.4653,
+        "full_scan_peak_rss_mb": 832.64,
+        "full_scan_rss_delta_mb": 528.59,
+        "full_scan_rows": 1682739,
+        "selective_query_time_s": 0.0394,
+        "selective_min_s": 0.0391,
+        "selective_peak_rss_mb": 230.5,
+        "selective_rss_delta_mb": 66.2,
+        "selective_rows": 452976,
+        "selective_speedup_vs_csv": 12.84,
+        "full_speedup_vs_csv": 4.35
+      },
+      {
+        "layout_key": "parquet_year_snappy",
+        "layout": "Parquet by Year (Snappy)",
+        "file_count": 43,
+        "disk_size_mb": 240.063,
+        "compression_ratio_vs_csv": 1.76,
+        "write_time_s": 4.006,
+        "full_scan_time_s": 0.3275,
+        "full_scan_min_s": 0.3185,
+        "full_scan_peak_rss_mb": 912.99,
+        "full_scan_rss_delta_mb": 541.02,
+        "full_scan_rows": 1682739,
+        "selective_query_time_s": 0.0403,
+        "selective_min_s": 0.0326,
+        "selective_peak_rss_mb": 245.73,
+        "selective_rss_delta_mb": 60.77,
+        "selective_rows": 452976,
+        "selective_speedup_vs_csv": 12.55,
+        "full_speedup_vs_csv": 6.49
+      },
+      {
+        "layout_key": "parquet_year_zstd",
+        "layout": "Parquet by Year (Zstd)",
+        "file_count": 43,
+        "disk_size_mb": 189.717,
+        "compression_ratio_vs_csv": 2.227,
+        "write_time_s": 3.893,
+        "full_scan_time_s": 0.5511,
+        "full_scan_min_s": 0.5229,
+        "full_scan_peak_rss_mb": 915.76,
+        "full_scan_rss_delta_mb": 534.72,
+        "full_scan_rows": 1682739,
+        "selective_query_time_s": 0.038,
+        "selective_min_s": 0.0314,
+        "selective_peak_rss_mb": 245.18,
+        "selective_rss_delta_mb": 60.2,
+        "selective_rows": 452976,
+        "selective_speedup_vs_csv": 13.31,
+        "full_speedup_vs_csv": 3.86
+      }
+    ],
+    "polars_explain_plans": {
+      "csv_uncompressed": {
+        "full": "Csv SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_processed/_tmp_part1_storage_benchmark/financials_uncompressed.csv]\nPROJECT */33 COLUMNS",
+        "selective": "Csv SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_processed/_tmp_part1_storage_benchmark/financials_uncompressed.csv]\nPROJECT 5/33 COLUMNS\nSELECTION: col(\"REPDTE\") >= \"20080101\""
+      },
+      "parquet_quarter_snappy": {
+        "full": "Parquet SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_raw/fdic/financials/REPDTE=19840331.parquet, ... 169 other sources]\nPROJECT */33 COLUMNS",
+        "selective": "Parquet SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_raw/fdic/financials/REPDTE=19840331.parquet, ... 169 other sources]\nPROJECT 5/33 COLUMNS\nSELECTION: col(\"REPDTE\") >= \"20080101\""
+      },
+      "parquet_year_snappy": {
+        "full": "Parquet SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_processed/_tmp_part1_storage_benchmark/parquet_year_snappy/YEAR=1984/part-0.parquet, ... 42 other sources]\nPROJECT 33/34 COLUMNS\nESTIMATED ROWS: 1716274",
+        "selective": "simple \u03c0 5/5 [\"CERT\", \"REPDTE\", \"ASSET\", ... 2 other columns]\n  Parquet SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_processed/_tmp_part1_storage_benchmark/parquet_year_snappy/YEAR=2008/part-0.parquet, ... 18 other sources]\n  PROJECT 6/34 COLUMNS\n  SELECTION: col(\"YEAR\") >= 2008\n  ESTIMATED ROWS: 758366"
+      },
+      "parquet_year_zstd": {
+        "full": "Parquet SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_processed/_tmp_part1_storage_benchmark/parquet_year_zstd/YEAR=1984/part-0.parquet, ... 42 other sources]\nPROJECT 33/34 COLUMNS\nESTIMATED ROWS: 1712772",
+        "selective": "simple \u03c0 5/5 [\"CERT\", \"REPDTE\", \"ASSET\", ... 2 other columns]\n  Parquet SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_processed/_tmp_part1_storage_benchmark/parquet_year_zstd/YEAR=2008/part-0.parquet, ... 18 other sources]\n  PROJECT 6/34 COLUMNS\n  SELECTION: col(\"YEAR\") >= 2008\n  ESTIMATED ROWS: 756808"
+      }
+    }
+  }
+}

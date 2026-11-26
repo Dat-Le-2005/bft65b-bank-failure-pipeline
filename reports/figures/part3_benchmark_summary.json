@@ -1,0 +1,175 @@
+{
+  "generated_at_utc": "2026-11-25T17:49:10+00:00",
+  "seed": 42,
+  "environment": {
+    "python": "3.13.7",
+    "polars": "2.2.0",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "cpu_count_logical": 8,
+    "ram_total_gb": 7.43
+  },
+  "benchmarks": [
+    {
+      "engine": "Polars LazyFrame (Fused)",
+      "rows_processed": 1660656,
+      "repeats": 3,
+      "stage_load_camels_s": null,
+      "stage_lags_rolling_s": null,
+      "stage_aggregations_s": null,
+      "total_median_s": 1.4338,
+      "total_min_s": 1.2761,
+      "speedup_vs_pandas": 5.52,
+      "peak_rss_mb": 1514.58,
+      "peak_rss_delta_mb": 1035.86,
+      "ram_reduction_vs_pandas": 0.85,
+      "parity_verified": true,
+      "max_abs_diff": 1.524e-07
+    },
+    {
+      "engine": "Polars LazyFrame (Staged)",
+      "rows_processed": 1660656,
+      "repeats": 3,
+      "stage_load_camels_s": 0.6653,
+      "stage_lags_rolling_s": 0.48,
+      "stage_aggregations_s": 0.213,
+      "total_median_s": 1.4185,
+      "total_min_s": 1.2196,
+      "speedup_vs_pandas": 5.58,
+      "peak_rss_mb": 1513.63,
+      "peak_rss_delta_mb": 1164.61,
+      "ram_reduction_vs_pandas": 0.85,
+      "parity_verified": true,
+      "max_abs_diff": 1.524e-07
+    },
+    {
+      "engine": "pandas Baseline",
+      "rows_processed": 1660656,
+      "repeats": 3,
+      "stage_load_camels_s": 2.3327,
+      "stage_lags_rolling_s": 4.5218,
+      "stage_aggregations_s": 1.1149,
+      "total_median_s": 7.9198,
+      "total_min_s": 7.7992,
+      "speedup_vs_pandas": 1.0,
+      "peak_rss_mb": 1281.27,
+      "peak_rss_delta_mb": 1160.98,
+      "ram_reduction_vs_pandas": 1.0,
+      "parity_verified": true,
+      "max_abs_diff": 1.524e-07
+    }
+  ],
+  "parity": {
+    "parity_passed": true,
+    "tolerance_atol": 1e-06,
+    "max_feature_abs_diff": 1.524e-07,
+    "feature_checks": {
+      "equity_to_assets": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "npl_to_loans": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "loan_loss_reserve_ratio": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "loans_to_deposits": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "liquid_assets_ratio": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "efficiency_ratio": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "net_interest_margin": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "log_assets": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "equity_to_assets_lag1": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "equity_to_assets_lag4": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "roa_lag1": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "roa_lag4": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "npl_to_loans_lag4": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "asset_growth_4q": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "loan_growth_4q": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "equity_to_assets_delta_4q": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "roa_roll4q_mean": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 2.22e-15,
+        "passed": true
+      },
+      "roa_roll4q_std": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 1.524e-07,
+        "passed": true
+      },
+      "equity_to_assets_roll4q_mean": {
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      }
+    },
+    "decade_agg_max_abs_diff": {
+      "n_bank_quarters": 0.0,
+      "n_banks": 0.0,
+      "n_fail_4q_pos": 0.0,
+      "fail_4q_rate_pct": 0.0,
+      "mean_equity_to_assets": 0.0,
+      "mean_npl_to_loans": 0.0,
+      "mean_roa": 0.0,
+      "median_log_assets": 0.0,
+      "mean_asset_growth_4q": 0.0
+    }
+  }
+}

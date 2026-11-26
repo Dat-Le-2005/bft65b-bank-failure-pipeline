@@ -1,0 +1,91 @@
+================================================================================
+PART 3 — POLARS LAZYFRAME QUERY PLANS (UNOPTIMIZED vs. OPTIMIZED)
+Generated: 2026-11-25T17:48:12+00:00
+Polars version: 2.2.0
+================================================================================
+
+Key optimizations performed by Polars query optimizer:
+  1. PROJECTION PUSHDOWN: Reads only the 21 required columns out of 56 in clean_panel.parquet.
+  2. PREDICATE PUSHDOWN : Pushes `in_model_scope == True` directly into the Parquet scan.
+  3. COMMON SUBPLAN / EXPRESSION ELIMINATION: Reuses intermediate expressions cleanly.
+
+--------------------------------------------------------------------------------
+1A. FEATURE PIPELINE (CAMELS + LAGS + ROLLING) — UNOPTIMIZED PLAN
+--------------------------------------------------------------------------------
+SELECT [col("CERT"), col("REPDTE"), col("repdte_date"), col("year"), col("STNAME"), col("in_model_scope"), col("y_fail_4q"), col("ASSET"), col("DEP"), col("EQ"), col("CHBAL"), col("SC"), col("LNLSGR"), col("LNLSNET"), col("LNATRES"), col("NCLNLS"), col("INTINC"), col("EINTEXP"), col("NONII"), col("NONIX"), col("ROA"), col("equity_to_assets"), col("npl_to_loans"), col("loan_loss_reserve_ratio"), col("loans_to_deposits"), col("liquid_assets_ratio"), col("efficiency_ratio"), col("net_interest_margin"), col("log_assets"), col("decade"), col("equity_to_assets_lag1"), col("equity_to_assets_lag4"), col("roa_lag1"), col("roa_lag4"), col("npl_to_loans_lag4"), col("roa_roll4q_mean"), col("roa_roll4q_std"), col("equity_to_assets_roll4q_mean"), col("asset_growth_4q"), col("loan_growth_4q"), col("equity_to_assets_delta_4q")]
+   WITH_COLUMNS:
+   [when(col("_asset_lag4") > 0.0).then((col("ASSET") - col("_asset_lag4")) / col("_asset_lag4")).otherwise(null.cast(Float64)).alias("asset_growth_4q"), when(col("_lnlsgr_lag4") > 0.0).then((col("LNLSGR") - col("_lnlsgr_lag4")) / col("_lnlsgr_lag4")).otherwise(null.cast(Float64)).alias("loan_growth_4q"), (col("equity_to_assets") - col("equity_to_assets_lag4")).alias("equity_to_assets_delta_4q")] 
+     WITH_COLUMNS:
+     [col("equity_to_assets").shift([dyn int: 1]).over([col("CERT")]).alias("equity_to_assets_lag1"), col("equity_to_assets").shift([dyn int: 4]).over([col("CERT")]).alias("equity_to_assets_lag4"), col("ROA").shift([dyn int: 1]).over([col("CERT")]).alias("roa_lag1"), col("ROA").shift([dyn int: 4]).over([col("CERT")]).alias("roa_lag4"), col("npl_to_loans").shift([dyn int: 4]).over([col("CERT")]).alias("npl_to_loans_lag4"), col("ASSET").shift([dyn int: 4]).over([col("CERT")]).alias("_asset_lag4"), col("LNLSGR").shift([dyn int: 4]).over([col("CERT")]).alias("_lnlsgr_lag4"), col("ROA").rolling_mean().over([col("CERT")]).alias("roa_roll4q_mean"), col("ROA").rolling_std().over([col("CERT")]).alias("roa_roll4q_std"), col("equity_to_assets").rolling_mean().over([col("CERT")]).alias("equity_to_assets_roll4q_mean")] 
+       WITH_COLUMNS:
+       [when(col("ASSET") > 0.0).then(col("EQ") / col("ASSET")).otherwise(null.cast(Float64)).alias("equity_to_assets"), when(col("LNLSGR") > 0.0).then(col("NCLNLS") / col("LNLSGR")).otherwise(null.cast(Float64)).alias("npl_to_loans"), when(col("LNLSGR") > 0.0).then(col("LNATRES") / col("LNLSGR")).otherwise(null.cast(Float64)).alias("loan_loss_reserve_ratio"), when(col("DEP") > 0.0).then(col("LNLSNET") / col("DEP")).otherwise(null.cast(Float64)).alias("loans_to_deposits"), when(col("ASSET") > 0.0).then((col("CHBAL") + col("SC")) / col("ASSET")).otherwise(null.cast(Float64)).alias("liquid_assets_ratio"), when(((col("INTINC") - col("EINTEXP")) + col("NONII")) > 0.0).then(col("NONIX") / ((col("INTINC") - col("EINTEXP")) + col("NONII"))).otherwise(null.cast(Float64)).alias("efficiency_ratio"), when(col("ASSET") > 0.0).then((col("INTINC") - col("EINTEXP")) / col("ASSET")).otherwise(null.cast(Float64)).alias("net_interest_margin"), when(col("ASSET") > 0.0).then(col("ASSET").log([dyn float: 2.718281828459045])).otherwise(null.cast(Float64)).alias("log_assets"), when(col("year").is_between([1984, 1993])).then("1984-1993").otherwise(when(col("year").is_between([1994, 2003])).then("1994-2003").otherwise(when(col("year").is_between([2004, 2013])).then("2004-2013").otherwise("2014-2025"))).alias("decade")] 
+        SORT BY [col("CERT"), col("repdte_date")]
+          SELECT [col("CERT"), col("REPDTE"), col("repdte_date"), col("year"), col("STNAME"), col("in_model_scope"), col("y_fail_4q"), col("ASSET"), col("DEP"), col("EQ"), col("CHBAL"), col("SC"), col("LNLSGR"), col("LNLSNET"), col("LNATRES"), col("NCLNLS"), col("INTINC"), col("EINTEXP"), col("NONII"), col("NONIX"), col("ROA")]
+            FILTER col("in_model_scope")
+            FROM
+              Parquet SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_processed/clean_panel.parquet]
+              PROJECT */56 COLUMNS
+              ESTIMATED ROWS: 1678162
+
+--------------------------------------------------------------------------------
+1B. FEATURE PIPELINE (CAMELS + LAGS + ROLLING) — OPTIMIZED PLAN
+--------------------------------------------------------------------------------
+simple π 41/41 ["CERT", "REPDTE", ... 39 other columns]
+   WITH_COLUMNS:
+   [when(col("_asset_lag4") > 0.0).then((col("ASSET") - col("_asset_lag4")) / col("_asset_lag4")).otherwise(null.cast(Float64)).alias("asset_growth_4q"), when(col("_lnlsgr_lag4") > 0.0).then((col("LNLSGR") - col("_lnlsgr_lag4")) / col("_lnlsgr_lag4")).otherwise(null.cast(Float64)).alias("loan_growth_4q"), (col("equity_to_assets") - col("equity_to_assets_lag4")).alias("equity_to_assets_delta_4q")] 
+    simple π 40/40 ["CERT", "REPDTE", ... 38 other columns]
+       WITH_COLUMNS:
+       [col("equity_to_assets").shift([dyn int: 1]).over([col("CERT")]).alias("equity_to_assets_lag1"), col("equity_to_assets").shift([dyn int: 4]).over([col("CERT")]).alias("equity_to_assets_lag4"), col("npl_to_loans").shift([dyn int: 4]).over([col("CERT")]).alias("npl_to_loans_lag4"), col("equity_to_assets").rolling_mean().over([col("CERT")]).alias("equity_to_assets_roll4q_mean")] 
+        simple π 36/36 ["CERT", "REPDTE", ... 34 other columns]
+           WITH_COLUMNS:
+           [when(col("__POLARS_CSER_0x100000003")).then(col("EQ") / col("ASSET")).otherwise(null.cast(Float64)).alias("equity_to_assets"), when(col("__POLARS_CSER_0x100000007")).then(col("NCLNLS") / col("LNLSGR")).otherwise(null.cast(Float64)).alias("npl_to_loans"), when(col("__POLARS_CSER_0x100000007")).then(col("LNATRES") / col("LNLSGR")).otherwise(null.cast(Float64)).alias("loan_loss_reserve_ratio"), when(col("DEP") > 0.0).then(col("LNLSNET") / col("DEP")).otherwise(null.cast(Float64)).alias("loans_to_deposits"), when(col("__POLARS_CSER_0x100000003")).then((col("CHBAL") + col("SC")) / col("ASSET")).otherwise(null.cast(Float64)).alias("liquid_assets_ratio"), when(col("__POLARS_CSER_0x100000018") > 0.0).then(col("NONIX") / col("__POLARS_CSER_0x100000018")).otherwise(null.cast(Float64)).alias("efficiency_ratio"), when(col("__POLARS_CSER_0x100000003")).then(col("__POLARS_CSER_0x100000016") / col("ASSET")).otherwise(null.cast(Float64)).alias("net_interest_margin"), when(col("__POLARS_CSER_0x100000003")).then(col("ASSET").log([dyn float: 2.718281828459045])).otherwise(null.cast(Float64)).alias("log_assets"), when(col("year").is_between([1984, 1993])).then("1984-1993").otherwise(when(col("year").is_between([1994, 2003])).then("1994-2003").otherwise(when(col("year").is_between([2004, 2013])).then("2004-2013").otherwise("2014-2025"))).alias("decade"), col("ROA").shift([dyn int: 1]).over([col("CERT")]).alias("roa_lag1"), col("ROA").shift([dyn int: 4]).over([col("CERT")]).alias("roa_lag4"), col("ASSET").shift([dyn int: 4]).over([col("CERT")]).alias("_asset_lag4"), col("LNLSGR").shift([dyn int: 4]).over([col("CERT")]).alias("_lnlsgr_lag4"), col("ROA").rolling_mean().over([col("CERT")]).alias("roa_roll4q_mean"), col("ROA").rolling_std().over([col("CERT")]).alias("roa_roll4q_std")] 
+             WITH_COLUMNS:
+             [(col("ASSET") > 0.0).alias("__POLARS_CSER_0x100000003"), (col("LNLSGR") > 0.0).alias("__POLARS_CSER_0x100000007"), ((col("INTINC") - col("EINTEXP")) + col("NONII")).alias("__POLARS_CSER_0x100000018"), (col("INTINC") - col("EINTEXP")).alias("__POLARS_CSER_0x100000016")] 
+              SORT BY [col("CERT"), col("repdte_date")]
+                Parquet SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_processed/clean_panel.parquet]
+                PROJECT 21/56 COLUMNS
+                SELECTION: col("in_model_scope")
+                ESTIMATED ROWS: 1678162
+
+--------------------------------------------------------------------------------
+2A. STATE-BY-YEAR AGGREGATION — OPTIMIZED PLAN (SHOWING COLUMN PRUNING)
+--------------------------------------------------------------------------------
+SORT BY [col("STNAME"), col("year")]
+  AGGREGATE[maintain_order: false]
+    [len().alias("n_bank_quarters"), col("CERT").n_unique().alias("n_banks"), col("y_fail_4q").sum().alias("n_fail_4q_pos"), col("equity_to_assets").mean().alias("mean_equity_to_assets"), col("npl_to_loans").mean().alias("mean_npl_to_loans"), col("ROA").mean().alias("mean_roa"), (col("ASSET").sum() / 1000.0).alias("total_assets_musd")] BY [col("STNAME"), col("year")]
+    FROM
+    simple π 8/8 ["STNAME", "year", "CERT", ... 5 other columns]
+       WITH_COLUMNS:
+       [when(col("ASSET") > 0.0).then(col("EQ") / col("ASSET")).otherwise(null.cast(Float64)).alias("equity_to_assets"), when(col("LNLSGR") > 0.0).then(col("NCLNLS") / col("LNLSGR")).otherwise(null.cast(Float64)).alias("npl_to_loans")] 
+        simple π 9/9 ["CERT", "year", "STNAME", ... 6 other columns]
+          simple π 10/10 ["CERT", "year", "STNAME", ... 7 other columns]
+            Parquet SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_processed/clean_panel.parquet]
+            PROJECT 11/56 COLUMNS
+            SELECTION: col("in_model_scope")
+            ESTIMATED ROWS: 1678162
+
+--------------------------------------------------------------------------------
+2B. DECADE AGGREGATION — OPTIMIZED PLAN
+--------------------------------------------------------------------------------
+SORT BY [col("decade")]
+  AGGREGATE[maintain_order: false]
+    [len().alias("n_bank_quarters"), col("CERT").n_unique().alias("n_banks"), col("y_fail_4q").sum().alias("n_fail_4q_pos"), (col("y_fail_4q").mean() * 100.0).alias("fail_4q_rate_pct"), col("equity_to_assets").mean().alias("mean_equity_to_assets"), col("npl_to_loans").mean().alias("mean_npl_to_loans"), col("ROA").mean().alias("mean_roa"), col("log_assets").median().alias("median_log_assets"), col("asset_growth_4q").mean().alias("mean_asset_growth_4q")] BY [col("decade")]
+    FROM
+    simple π 8/8 ["decade", "CERT", "y_fail_4q", ... 5 other columns]
+       WITH_COLUMNS:
+       [when(col("_asset_lag4") > 0.0).then((col("ASSET") - col("_asset_lag4")) / col("_asset_lag4")).otherwise(null.cast(Float64)).alias("asset_growth_4q")] 
+         WITH_COLUMNS:
+         [col("ASSET").shift([dyn int: 4]).over([col("CERT")]).alias("_asset_lag4")] 
+          simple π 8/8 ["CERT", "y_fail_4q", "ASSET", ... 5 other columns]
+            simple π 12/12 ["CERT", "year", "y_fail_4q", ... 9 other columns]
+               WITH_COLUMNS:
+               [when(col("__POLARS_CSER_0x100000003")).then(col("EQ") / col("ASSET")).otherwise(null.cast(Float64)).alias("equity_to_assets"), when(col("LNLSGR") > 0.0).then(col("NCLNLS") / col("LNLSGR")).otherwise(null.cast(Float64)).alias("npl_to_loans"), when(col("__POLARS_CSER_0x100000003")).then(col("ASSET").log([dyn float: 2.718281828459045])).otherwise(null.cast(Float64)).alias("log_assets"), when(col("year").is_between([1984, 1993])).then("1984-1993").otherwise(when(col("year").is_between([1994, 2003])).then("1994-2003").otherwise(when(col("year").is_between([2004, 2013])).then("2004-2013").otherwise("2014-2025"))).alias("decade")] 
+                 WITH_COLUMNS:
+                 [(col("ASSET") > 0.0).alias("__POLARS_CSER_0x100000003")] 
+                  simple π 8/8 ["CERT", "year", "y_fail_4q", ... 5 other columns]
+                    SORT BY [col("CERT"), col("repdte_date")]
+                      simple π 9/9 ["CERT", "year", "y_fail_4q", ... 6 other columns]
+                        Parquet SCAN [D:/bft65b_antigravity_starter/bft65b-bank-failure-pipeline/data_processed/clean_panel.parquet]
+                        PROJECT 10/56 COLUMNS
+                        SELECTION: col("in_model_scope")
+                        ESTIMATED ROWS: 1678162

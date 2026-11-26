@@ -1,0 +1,429 @@
+{
+  "generated_at_utc": "2026-11-25T17:48:07+00:00",
+  "seed": 42,
+  "financials_audit": {
+    "total_raw_rows": 1682739,
+    "distinct_certs": 24064,
+    "duplicate_cert_repdte": 0,
+    "null_cert": 0,
+    "null_repdte": 0,
+    "balance_sheet_anomalies": {
+      "asset_negative": 0,
+      "asset_zero": 0,
+      "asset_le_zero": 0,
+      "eq_negative": 15647,
+      "eq_zero": 23,
+      "eq_le_zero": 15670,
+      "eq_negative_note": "Negative equity is economically valid for insolvent/failing banks and MUST NOT be dropped.",
+      "eq_gt_asset": 1,
+      "dep_negative": 0,
+      "lnlsgr_negative": 33,
+      "chbal_negative": 2
+    },
+    "extreme_ratio_outliers": {
+      "roa_abs_gt_20_pct": 5557,
+      "roa_abs_gt_50_pct": 1056,
+      "roe_abs_gt_100_pct": 11723,
+      "roe_abs_gt_500_pct": 1489,
+      "nimy_abs_gt_25_pct": 793,
+      "rbc1aaj_negative": 5158,
+      "rbcrwaj_negative": 3529,
+      "leakage_policy": "Audit-only diagnostics; winsorization/clipping thresholds must be fit on Development data only in Part 4."
+    },
+    "raw_quantiles_audit_only": {
+      "ROA": {
+        "min": -761.9048,
+        "p01": -5.6644,
+        "p05": -1.066,
+        "p50": 0.9745,
+        "p95": 2.1604,
+        "p99": 4.1632,
+        "max": 860.6082
+      },
+      "ROE": {
+        "min": -354657.8,
+        "p01": -60.16,
+        "p05": -9.25,
+        "p50": 10.34,
+        "p95": 23.67,
+        "p99": 38.95,
+        "max": 301050.0
+      },
+      "NIMY": {
+        "min": -4515.1515,
+        "p01": 0.2383,
+        "p05": 2.1124,
+        "p50": 4.0464,
+        "p95": 5.9546,
+        "p99": 7.7206,
+        "max": 1125.0
+      },
+      "RBC1AAJ": {
+        "min": -1524.0691,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p50": 9.096,
+        "p95": 18.0235,
+        "p99": 68.0686,
+        "max": 466500.0
+      },
+      "RBCRWAJ": {
+        "min": -16629.6296,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p50": 13.2754,
+        "p95": 34.6337,
+        "p99": 109.1412,
+        "max": 274636.3636
+      },
+      "ASSET": {
+        "min": 1.0,
+        "p01": 5408.0,
+        "p05": 12176.0,
+        "p50": 86111.0,
+        "p95": 1466041.0,
+        "p99": 10488361.0,
+        "max": 4091315000.0
+      },
+      "EQ": {
+        "min": -4565197.0,
+        "p01": 102.0,
+        "p05": 1021.0,
+        "p50": 7998.0,
+        "p95": 135626.0,
+        "p99": 1023873.0,
+        "max": 341580000.0
+      }
+    }
+  },
+  "reference_tables_audit": {
+    "failures": {
+      "total_rows": 4117,
+      "unparsed_faildates": 0,
+      "null_cert_rows_all": 488,
+      "rows_since_1984": 3275,
+      "null_cert_rows_since_1984": 0,
+      "distinct_certs_since_1984": 3240,
+      "duplicate_cert_rows_since_1984": 70,
+      "certs_with_multiple_events_since_1984": 35,
+      "dedup_policy": "Keep earliest FDIC failure/assistance event >= 1984-01-01 per CERT (breaking same-date ties toward FAILURE); drop subsequent post-event reporting rows.",
+      "pre_1984_failed_certs_in_financials": 30,
+      "cost_missing_pct_since_1984": 1.28,
+      "qbfasset_missing_pct_since_1984": 0.0,
+      "failed_certs_present_in_financials": 3218
+    },
+    "institutions": {
+      "total_rows": 27838,
+      "distinct_certs": 27838,
+      "endefymd_sentinel_9999_count": 4226,
+      "financials_certs_matched_in_institutions": 23832,
+      "financials_certs_match_rate_pct": 99.036,
+      "top_changec1_codes": [
+        {
+          "changec1": 223,
+          "description": "Merger without government assistance",
+          "count": 17707
+        },
+        {
+          "changec1": null,
+          "description": "Null (typically active)",
+          "count": 3473
+        },
+        {
+          "changec1": 211,
+          "description": "Failure / FDIC-assisted closing",
+          "count": 2538
+        },
+        {
+          "changec1": 221,
+          "description": "Merger / absorption (with FDIC assistance or affiliate)",
+          "count": 816
+        },
+        {
+          "changec1": 217,
+          "description": "Voluntary liquidation / dissolution",
+          "count": 666
+        },
+        {
+          "changec1": 240,
+          "description": "Charter conversion / inactive",
+          "count": 575
+        },
+        {
+          "changec1": 213,
+          "description": "Other/Unspecified",
+          "count": 567
+        },
+        {
+          "changec1": 810,
+          "description": "Other/Unspecified",
+          "count": 306
+        },
+        {
+          "changec1": 230,
+          "description": "Other/Unspecified",
+          "count": 236
+        },
+        {
+          "changec1": 520,
+          "description": "Other/Unspecified",
+          "count": 202
+        },
+        {
+          "changec1": 224,
+          "description": "Charter consolidation / reorganization",
+          "count": 191
+        },
+        {
+          "changec1": 222,
+          "description": "Merger into another institution",
+          "count": 173
+        },
+        {
+          "changec1": 235,
+          "description": "Termination of FDIC insurance",
+          "count": 110
+        },
+        {
+          "changec1": 510,
+          "description": "Relocation / structural change",
+          "count": 110
+        },
+        {
+          "changec1": 820,
+          "description": "Charter / class change",
+          "count": 52
+        }
+      ]
+    }
+  },
+  "schema_shift_highlights": [
+    {
+      "column": "P3ASSET",
+      "overall_missing_pct": 57.766,
+      "1984-1993": 100.0,
+      "1994-2003": 73.458,
+      "2004-2013": 0.0,
+      "2014-2026": 0.0,
+      "max_decade_swing_pp": 100.0,
+      "first_populated_repdte_ge5pct": "20010331",
+      "schema_change_note": "Assets past due 30-89 days; not uniformly reported in early 1984-1989 Call Reports."
+    },
+    {
+      "column": "P9ASSET",
+      "overall_missing_pct": 4.62,
+      "1984-1993": 11.893,
+      "1994-2003": 0.0,
+      "2004-2013": 0.0,
+      "2014-2026": 0.0,
+      "max_decade_swing_pp": 11.893,
+      "first_populated_repdte_ge5pct": "19840331",
+      "schema_change_note": "Assets past due 90+ days; schedule coverage improved after 1980s."
+    },
+    {
+      "column": "NAASSET",
+      "overall_missing_pct": 4.62,
+      "1984-1993": 11.893,
+      "1994-2003": 0.0,
+      "2004-2013": 0.0,
+      "2014-2026": 0.0,
+      "max_decade_swing_pp": 11.893,
+      "first_populated_repdte_ge5pct": "19840331",
+      "schema_change_note": "Nonaccrual assets; reporting standardization increased after late-1980s S&L reforms."
+    },
+    {
+      "column": "BRO",
+      "overall_missing_pct": 0.996,
+      "1984-1993": 2.144,
+      "1994-2003": 0.274,
+      "2004-2013": 0.212,
+      "2014-2026": 0.318,
+      "max_decade_swing_pp": 1.932,
+      "first_populated_repdte_ge5pct": "19840331",
+      "schema_change_note": "Brokered deposits; sparse in early decades before expanded liquidity reporting."
+    },
+    {
+      "column": "NIMY",
+      "overall_missing_pct": 0.0,
+      "1984-1993": 0.0,
+      "1994-2003": 0.0,
+      "2004-2013": 0.0,
+      "2014-2026": 0.0,
+      "max_decade_swing_pp": 0.0,
+      "first_populated_repdte_ge5pct": "19840331",
+      "schema_change_note": "Net Interest Margin (annualized %); reporting coverage shifts across early vs modern Call Report schedules."
+    },
+    {
+      "column": "RBC1AAJ",
+      "overall_missing_pct": 0.0,
+      "1984-1993": 0.0,
+      "1994-2003": 0.0,
+      "2004-2013": 0.0,
+      "2014-2026": 0.0,
+      "max_decade_swing_pp": 0.0,
+      "first_populated_repdte_ge5pct": "19840331",
+      "schema_change_note": "Basel I Tier 1 leverage ratio introduced in Call Reports ~1990s; largely absent in 1984-1993."
+    },
+    {
+      "column": "RBCRWAJ",
+      "overall_missing_pct": 0.0,
+      "1984-1993": 0.0,
+      "1994-2003": 0.0,
+      "2004-2013": 0.0,
+      "2014-2026": 0.0,
+      "max_decade_swing_pp": 0.0,
+      "first_populated_repdte_ge5pct": "19840331",
+      "schema_change_note": "Basel I/III total risk-based capital ratio introduced ~1990s; absent in early 1980s and affected by CBLR opt-in from 2020."
+    }
+  ],
+  "disguised_zero_sentinels_by_decade": {
+    "note": "FDIC BankFind encodes pre-Basel I capital ratios (1984Q1-1989Q4) and post-2020 CBLR opt-outs as 0.0 instead of NULL.",
+    "first_nonzero_repdte_ge5pct": {
+      "RBC1AAJ": "19840331",
+      "RBCRWAJ": "19900331",
+      "NIMY": "19840331"
+    },
+    "by_decade": [
+      {
+        "decade": "1984-1993",
+        "RBC1AAJ_zero_pct": 11.74,
+        "RBCRWAJ_zero_pct": 64.29,
+        "NIMY_zero_pct": 0.33
+      },
+      {
+        "decade": "1994-2003",
+        "RBC1AAJ_zero_pct": 0.28,
+        "RBCRWAJ_zero_pct": 0.28,
+        "NIMY_zero_pct": 0.38
+      },
+      {
+        "decade": "2004-2013",
+        "RBC1AAJ_zero_pct": 0.21,
+        "RBCRWAJ_zero_pct": 0.22,
+        "NIMY_zero_pct": 0.34
+      },
+      {
+        "decade": "2014-2026",
+        "RBC1AAJ_zero_pct": 0.32,
+        "RBCRWAJ_zero_pct": 17.32,
+        "NIMY_zero_pct": 0.45
+      }
+    ]
+  },
+  "clean_panel_summary": {
+    "output_path": "data_processed/clean_panel.parquet",
+    "disk_size_mb": 143.05,
+    "pre_filter_rows": 1682739,
+    "dropped_strictly_post_fail_rows": 4568,
+    "dropped_on_fail_date_rows": 9,
+    "total_dropped_post_fail_rows": 4577,
+    "clean_panel_total_rows": 1678162,
+    "clean_panel_columns": 56,
+    "distinct_certs": 24064,
+    "date_range": {
+      "min_repdte": "1984-03-31",
+      "max_repdte": "2026-06-30"
+    },
+    "model_scope_cutoff": "2025-06-30",
+    "in_model_scope_rows": 1660656,
+    "in_model_scope_distinct_certs": 24055,
+    "in_model_scope_y_fail_4q_positives": 12358,
+    "in_model_scope_positive_rate_pct": 0.7442,
+    "in_model_scope_unique_failed_banks": 3216,
+    "right_censored_rows_after_2025Q2": 17506,
+    "exit_classification_by_bank": {
+      "MERGER": 15292,
+      "ACTIVE": 4193,
+      "FAILURE": 3218,
+      "VOLUNTARY_OR_OTHER_EXIT": 1129,
+      "UNMATCHED_IN_INSTITUTIONS": 232
+    },
+    "exit_classification_by_bank_quarter": {
+      "MERGER": 878763,
+      "ACTIVE": 657668,
+      "FAILURE": 94340,
+      "VOLUNTARY_OR_OTHER_EXIT": 36581,
+      "UNMATCHED_IN_INSTITUTIONS": 10810
+    },
+    "integrity_checks_passed": {
+      "zero_duplicate_cert_repdte": true,
+      "zero_mergers_labeled_failure": true,
+      "zero_voluntary_exits_labeled_failure": true,
+      "zero_post_failure_rows": true
+    }
+  },
+  "temporal_split_candidates": [
+    {
+      "dev_period": "1984Q1\u20132009Q4",
+      "gap_4q": "2010Q1\u20132010Q4",
+      "test_period": "2011Q1\u20132025Q2",
+      "dev_rows": 1292734,
+      "dev_y_fail_4q_rows": 11249,
+      "dev_unique_failed_banks": 2991,
+      "test_rows": 336441,
+      "test_y_fail_4q_rows": 652,
+      "test_unique_failed_banks": 199,
+      "meets_ge_50_test_failures": true
+    },
+    {
+      "dev_period": "1984Q1\u20132010Q4",
+      "gap_4q": "2011Q1\u20132011Q4",
+      "test_period": "2012Q1\u20132025Q2",
+      "dev_rows": 1324215,
+      "dev_y_fail_4q_rows": 11706,
+      "dev_unique_failed_banks": 3083,
+      "test_rows": 306273,
+      "test_y_fail_4q_rows": 383,
+      "test_unique_failed_banks": 117,
+      "meets_ge_50_test_failures": true
+    },
+    {
+      "dev_period": "1984Q1\u20132011Q4",
+      "gap_4q": "2012Q1\u20132012Q4",
+      "test_period": "2013Q1\u20132025Q2",
+      "dev_rows": 1354383,
+      "dev_y_fail_4q_rows": 11975,
+      "dev_unique_failed_banks": 3134,
+      "test_rows": 277172,
+      "test_y_fail_4q_rows": 254,
+      "test_unique_failed_banks": 78,
+      "meets_ge_50_test_failures": true
+    },
+    {
+      "dev_period": "1984Q1\u20132012Q4",
+      "gap_4q": "2013Q1\u20132013Q4",
+      "test_period": "2014Q1\u20132025Q2",
+      "dev_rows": 1383484,
+      "dev_y_fail_4q_rows": 12104,
+      "dev_unique_failed_banks": 3158,
+      "test_rows": 249233,
+      "test_y_fail_4q_rows": 175,
+      "test_unique_failed_banks": 53,
+      "meets_ge_50_test_failures": true
+    },
+    {
+      "dev_period": "1984Q1\u20132013Q4",
+      "gap_4q": "2014Q1\u20132014Q4",
+      "test_period": "2015Q1\u20132025Q2",
+      "dev_rows": 1411423,
+      "dev_y_fail_4q_rows": 12183,
+      "dev_unique_failed_banks": 3176,
+      "test_rows": 222474,
+      "test_y_fail_4q_rows": 129,
+      "test_unique_failed_banks": 36,
+      "meets_ge_50_test_failures": false
+    },
+    {
+      "dev_period": "1984Q1\u20132014Q4",
+      "gap_4q": "2015Q1\u20132015Q4",
+      "test_period": "2016Q1\u20132025Q2",
+      "dev_rows": 1438182,
+      "dev_y_fail_4q_rows": 12229,
+      "dev_unique_failed_banks": 3184,
+      "test_rows": 196993,
+      "test_y_fail_4q_rows": 106,
+      "test_unique_failed_banks": 31,
+      "meets_ge_50_test_failures": false
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+engine,rows_processed,repeats,stage_load_camels_s,stage_lags_rolling_s,stage_aggregations_s,total_median_s,total_min_s,speedup_vs_pandas,peak_rss_mb,peak_rss_delta_mb,ram_reduction_vs_pandas,parity_verified,max_abs_diff
+Polars LazyFrame (Fused),1660656,3,,,,1.4338,1.2761,5.52,1514.58,1035.86,0.85,true,1.524e-7
+Polars LazyFrame (Staged),1660656,3,0.6653,0.48,0.213,1.4185,1.2196,5.58,1513.63,1164.61,0.85,true,1.524e-7
+pandas Baseline,1660656,3,2.3327,4.5218,1.1149,7.9198,7.7992,1.0,1281.27,1160.98,1.0,true,1.524e-7

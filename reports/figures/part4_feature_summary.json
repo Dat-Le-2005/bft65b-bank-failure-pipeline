@@ -1,0 +1,68 @@
+{
+  "generated_at_utc": "2026-11-25T17:57:13+00:00",
+  "seed": 42,
+  "output_parquet": "data_processed/features_panel.parquet",
+  "output_size_mb": 571.58,
+  "total_rows": 1660656,
+  "total_features": 63,
+  "binary_flag_features": 5,
+  "continuous_features": 58,
+  "features_by_category": {
+    "Capital (C)": 3,
+    "Schema Flag": 3,
+    "Asset Quality (A)": 12,
+    "Earnings (E)": 7,
+    "Management (M)": 1,
+    "Liquidity (L)": 5,
+    "Size & Structure": 5,
+    "Seasonality": 1,
+    "Temporal Lag": 9,
+    "Temporal Change": 7,
+    "Temporal Growth": 4,
+    "Rolling 4Q": 6
+  },
+  "locked_temporal_split": {
+    "dev": {
+      "rows": 1354383,
+      "distinct_certs": 23961,
+      "min_repdte": "1984-03-31",
+      "max_repdte": "2011-12-31",
+      "y_fail_4q_pos_rows": 11975,
+      "positive_rate_pct": 0.8842,
+      "unique_failed_banks": 3134
+    },
+    "gap": {
+      "rows": 29101,
+      "distinct_certs": 7380,
+      "min_repdte": "2012-03-31",
+      "max_repdte": "2012-12-31",
+      "y_fail_4q_pos_rows": 129,
+      "positive_rate_pct": 0.4433,
+      "unique_failed_banks": 59
+    },
+    "test": {
+      "rows": 277172,
+      "distinct_certs": 7180,
+      "min_repdte": "2013-03-31",
+      "max_repdte": "2025-06-30",
+      "y_fail_4q_pos_rows": 254,
+      "positive_rate_pct": 0.0916,
+      "unique_failed_banks": 78
+    }
+  },
+  "leakage_audit": {
+    "global_imputation_applied": false,
+    "global_winsorization_applied": false,
+    "global_scaling_applied": false,
+    "lags_strictly_within_cert_sorted_asc": true,
+    "rolling_windows_strictly_trailing": true,
+    "right_censored_post_2025Q2_excluded": true,
+    "embargo_gap_quarters": 4,
+    "test_unique_failed_banks_ge_50": true,
+    "preprocessor_classes": [
+      "QuantileWinsorizer(0.005, 0.995)",
+      "SimpleImputer(strategy='median')",
+      "StandardScaler()"
+    ]
+  }
+}

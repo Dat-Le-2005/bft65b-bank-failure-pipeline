@@ -1,0 +1,5 @@
+layout_key,layout,file_count,disk_size_mb,compression_ratio_vs_csv,write_time_s,full_scan_time_s,full_scan_min_s,full_scan_peak_rss_mb,full_scan_rss_delta_mb,full_scan_rows,selective_query_time_s,selective_min_s,selective_peak_rss_mb,selective_rss_delta_mb,selective_rows,selective_speedup_vs_csv,full_speedup_vs_csv
+csv_uncompressed,Raw CSV (Uncompressed),1,422.518,1.0,1.55,2.1271,1.6019,1105.96,553.93,1682739,0.5058,0.4674,715.75,457.26,452976,1.0,1.0
+parquet_quarter_snappy,Parquet per-Quarter (Snappy),170,236.76,1.785,,0.4888,0.4653,832.64,528.59,1682739,0.0394,0.0391,230.5,66.2,452976,12.84,4.35
+parquet_year_snappy,Parquet by Year (Snappy),43,240.063,1.76,4.006,0.3275,0.3185,912.99,541.02,1682739,0.0403,0.0326,245.73,60.77,452976,12.55,6.49
+parquet_year_zstd,Parquet by Year (Zstd),43,189.717,2.227,3.893,0.5511,0.5229,915.76,534.72,1682739,0.038,0.0314,245.18,60.2,452976,13.31,3.86

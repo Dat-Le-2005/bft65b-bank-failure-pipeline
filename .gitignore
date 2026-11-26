@@ -1,0 +1,36 @@
+# Data files (NEVER commit to GitHub per BFT65B exam rules)
+data_raw/
+data_processed/
+*.parquet
+*.csv
+!reports/figures/*.csv
+*.tsv
+*.feather
+*.arrow
+*.db
+*.sqlite
+
+# Python environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter & Spark
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
